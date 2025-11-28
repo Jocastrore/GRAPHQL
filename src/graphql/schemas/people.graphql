@@ -1,0 +1,32 @@
+type Query{
+    getPeople: [People],  
+    getPersonByname(name: String!):[People]
+
+}
+
+type People{
+    id:ID!
+    name: String!
+    dateOfBirth: String!
+    address: String!
+    email: String!
+}
+
+type Mutation{
+    createPerson(input: PersonInput!) : People
+}
+
+input PersonInput {
+    name: String!
+    dateOfBirth: String!
+    address: String!
+    email: String!
+}
+
+type Mutation{
+    uptadePerson(id: ID!, input: PersonInput!): People
+}
+
+type Mutation{
+    deletePerson(id: ID!): Boolean
+}
